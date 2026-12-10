@@ -96,6 +96,12 @@ export class AppComponent {
 
   private shouldShowNavigation(): boolean {
     const path = this.router?.url.split('?')[0] ?? '';
-    return ![ '/auth', '/verify-mobile', '/deposits/new'].includes(path);
+    return ![
+      '/auth',
+      '/verify-email',
+      '/forgot-password',
+      '/reset-password',
+      '/deposits/new',
+    ].includes(path);
   }
 }

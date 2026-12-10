@@ -1,18 +1,15 @@
 # FD Manager API
 
-FastAPI REST API for fixed deposits. PostgreSQL stores the records, and Firebase
-Phone Authentication provides the user identity used to protect every deposit
-endpoint.
+FastAPI REST API for fixed deposits. PostgreSQL stores account and deposit
+records. Users sign in with a unique username and password; a verified email
+address is used for account verification and password recovery.
 
 ## Prerequisites
 
 - Python 3.12 or newer
 - PostgreSQL 18 and pgAdmin 4
-- A Firebase project with Phone sign-in enabled
+- An SMTP account for verification and password-reset emails
 - Node.js and npm for the Angular frontend
-
-pgAdmin is a database administration tool. The API connects directly to the
-PostgreSQL server.
 
 ## Create the database
 
@@ -21,23 +18,6 @@ create a login role named `fd_manager_app` and set a password. Under
 **Databases**, create `fd_manager` and set `fd_manager_app` as its owner. Use
 that role and password in the database URL rather than using the `postgres`
 superuser for the application.
-
-## Configure Firebase
-
-1. In Firebase Console, create a project and add a Web app.
-2. Enable **Authentication → Phone** and add `localhost` to the authorized
-   domains.
-3. Configure the Web app's public Firebase settings in:
-   - `Frontend/src/environments/environment.development.ts`
-   - `Frontend/src/environments/environment.ts`
-4. In Firebase Console, create a service-account key for the backend. Save it
-   as `Backend/secrets/firebase-admin.json`; do not commit or share this file.
-5. Use Firebase test phone numbers while developing to avoid sending real SMS.
-   Actual SMS availability, quotas, and pricing depend on Firebase's current
-   plan and region.
-
-The Firebase Web app settings are public client configuration. The service
-account key is private and must only be available to the backend.
 
 ## Configure and run the backend (PowerShell)
 
@@ -48,9 +28,20 @@ Set-Location Backend
 Copy-Item .env.example .env
 ```
 
-Edit `Backend/.env` with the local PostgreSQL URL, Firebase project ID, and
-absolute path to the service-account JSON. URL-encode special characters in the
-database password. Never put real credentials in `.env.example` or source code.
+Edit `Backend/.env`:
+
+- Set `DATABASE_URL` to the application database URL. URL-encode special
+  characters in its password.
+- Generate a signing key using
+  `py -c "import secrets; print(secrets.token_urlsafe(48))"` and set it as
+  `AUTH_TOKEN_SECRET`. Do not use the example placeholder in production.
+- Configure `SMTP_HOST`, `SMTP_PORT`, `SMTP_USERNAME`, `SMTP_PASSWORD`, and
+  `SMTP_FROM_EMAIL` with your mail provider's SMTP settings. Keep credentials
+  in `.env`, never in source control.
+- Set `FRONTEND_BASE_URL` to the exact URL where the Angular app runs. Email
+  verification and reset links use this origin.
+- Set `CORS_ORIGINS` to the comma-separated frontend origins allowed to call
+  the API.
 
 ```powershell
 py -m venv .venv
@@ -60,8 +51,8 @@ py -m venv .venv
 ```
 
 The API listens at `http://localhost:8000`. Interactive API documentation is
-available at `http://localhost:8000/docs`; liveness check: `http://localhost:8000/health`.
-The development CORS origin defaults to `http://localhost:4200`.
+available at `http://localhost:8000/docs`; liveness check:
+`http://localhost:8000/health`.
 
 ## Run the frontend
 
@@ -73,15 +64,25 @@ npm install
 npm start
 ```
 
-Open `http://localhost:4200`. The Angular app requests Firebase Phone OTP,
-obtains a Firebase ID token after verification, and sends that token to the API
-as a bearer token. The API verifies the token and filters all reads and writes
-by Firebase UID.
+Open `http://localhost:4200`, create an account with full name, username,
+recovery email, and password, then follow the verification link delivered by
+SMTP. Usernames are case-insensitive. Passwords must be 8–128 characters.
+
+## Authentication and account data
+
+- Passwords are stored as Argon2 hashes and never returned by the API.
+- API sessions use signed bearer tokens. Tokens expire after
+  `AUTH_TOKEN_MINUTES`; password reset revokes existing tokens.
+- Email verification and password-reset links are single-use and expire after
+  24 hours and 1 hour, respectively.
+- Existing records owned by Firebase UIDs are not automatically attached to
+  newly registered username accounts. They remain in the database under their
+  existing owner IDs; handle any required transfer separately before removing
+  the old records.
 
 ## Deposit API
 
-All routes below require a valid Firebase ID token in the `Authorization:
-Bearer <token>` header:
+All deposit routes require a valid account bearer token:
 
 - `GET /api/v1/deposits`
 - `POST /api/v1/deposits`
@@ -89,6 +90,10 @@ Bearer <token>` header:
 - `GET /api/v1/deposits/{id}`
 - `PUT /api/v1/deposits/{id}`
 - `DELETE /api/v1/deposits/{id}`
+
+Account routes are under `/api/v1/auth`: register, login, email verification,
+password-reset request, and password-reset confirmation. The reset-request
+response does not disclose whether an email is registered.
 
 Deposits saved by earlier versions remain in browser storage. When the API
 account is empty, the app offers an explicit import for locally saved
@@ -107,6 +112,5 @@ From `Backend/`:
 .\.venv\Scripts\python.exe -m pytest
 ```
 
-The backend tests use an isolated in-memory SQLite database and stub Firebase
-identity at the dependency boundary; they do not require a live PostgreSQL or
-Firebase project.
+The backend tests use an isolated in-memory SQLite database and stub email
+delivery; they do not require live PostgreSQL or SMTP services.

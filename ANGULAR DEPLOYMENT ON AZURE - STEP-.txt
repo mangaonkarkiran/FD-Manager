@@ -1,0 +1,155 @@
+ANGULAR DEPLOYMENT ON AZURE - STEP-BY-STEP NOTES
+
+====================================================
+PHASE 1: ACCOUNT SETUP
+====================================================
+
+1. Create Microsoft Account (mangaonkarkiran02@outlook.com)
+   https://signup.live.com
+
+2. Create Azure Account ( mangaonkarkiran02@outlook.com)
+   https://azure.microsoft.com/free/
+
+3. Create GitHub Account
+   https://github.com
+
+====================================================
+PHASE 2: VERIFY AZURE SUBSCRIPTION
+====================================================
+
+1. Login to Azure Portal
+
+   https://portal.azure.com
+
+2. Search:
+   Subscriptions
+
+3. Verify an active subscription exists.
+
+====================================================
+PHASE 3: PUSH ANGULAR CODE TO GITHUB
+====================================================
+
+Initialize Git:
+
+git init
+git add .
+git commit -m "Initial Commit"
+git branch -M main
+git remote add origin <repository-url>
+git push -u origin main
+
+====================================================
+PHASE 4: BUILD ANGULAR APPLICATION
+====================================================
+
+Navigate to project:
+
+cd fdmanager
+
+Build application:
+
+ng build --configuration production
+
+Verify build output folder:
+
+dist/fdmanager/browser
+
+====================================================
+PHASE 5: CREATE AZURE STATIC WEB APP
+====================================================
+
+Azure Portal
+→ Create Resource
+→ Static Web App
+
+Resource Group:
+fdmanager_group
+
+Application Name:
+fdmanager
+
+Plan:
+Free
+
+Source:
+GitHub
+
+====================================================
+PHASE 6: CONNECT GITHUB
+====================================================
+
+Select:
+
+Organization
+Repository
+Branch: main
+
+====================================================
+PHASE 7: BUILD CONFIGURATION
+====================================================
+
+For Angular 17+
+
+App Location:
+/
+
+API Location:
+(empty)
+
+Output Location:
+dist/fdmanager/browser
+
+====================================================
+PHASE 8: DEPLOY APPLICATION
+====================================================
+
+Click:
+
+Review + Create
+Create
+
+Azure automatically:
+
+✓ Creates Static Web App
+✓ Creates GitHub Action
+✓ Starts Deployment
+
+====================================================
+PHASE 9: VERIFY DEPLOYMENT
+====================================================
+
+GitHub
+→ Repository
+→ Actions
+
+Check workflow:
+
+✓ Green = Success
+✗ Red = Failed
+
+====================================================
+PHASE 10: OPEN DEPLOYED WEBSITE
+====================================================
+
+Azure Portal
+→ Static Web Apps
+→ fdmanager
+
+Copy Website URL
+
+Example:
+
+https://your-app.azurestaticapps.net
+
+====================================================
+FUTURE DEPLOYMENTS
+====================================================
+
+Whenever code changes:
+
+git add .
+git commit -m "Updated application"
+git push origin main
+
+Azure automatically redeploys.

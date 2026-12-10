@@ -7,10 +7,10 @@
   </header>
 
   <article class="card settings-profile">
-    <span class="profile-avatar" aria-hidden="true">A</span>
+    <span class="profile-avatar" aria-hidden="true">{{ profile?.fullName?.slice(0, 1) || 'A' }}</span>
     <span class="settings-profile-copy">
-      <strong>Aarav Sharma</strong>
-      <small>Personal profile · +91 98765 43210</small>
+      <strong>{{ profile?.fullName || 'Your account' }}</strong>
+      <small>Personal profile · &#64;{{ profile?.username || 'username' }}</small>
     </span>
   </article>
 

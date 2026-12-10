@@ -15,13 +15,16 @@ import { DepositsService } from '../../deposits/deposits.service';
 export class SettingsComponent {
   readonly remindersEnabled = signal(localStorage.getItem('nestegg.reminders') !== 'off');
   readonly notificationsEnabled = signal(localStorage.getItem('nestegg.notifications') !== 'off');
+  readonly profile: ReturnType<AuthSessionService['getUserProfile']>;
 
   constructor(
     private readonly router: Router,
     private readonly session: AuthSessionService,
     private readonly depositsService: DepositsService,
     private readonly snackBar: MatSnackBar,
-  ) {}
+  ) {
+    this.profile = this.session.getUserProfile();
+  }
 
   toggleReminders(): void {
     this.remindersEnabled.update((enabled) => !enabled);

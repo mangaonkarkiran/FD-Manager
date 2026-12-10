@@ -1,5 +1,5 @@
 import { Routes } from '@angular/router';
-import { authGuard, verificationGuard } from './core/auth/auth.guard';
+import { authGuard } from './core/auth/auth.guard';
 
 export const routes: Routes = [
   {
@@ -10,11 +10,24 @@ export const routes: Routes = [
       ),
   },
   {
-    path: 'verify-mobile',
-    canActivate: [verificationGuard],
+    path: 'verify-email',
     loadComponent: () =>
-      import('./features/auth/verify-mobile/verify-mobile.component').then(
-        (component) => component.VerifyMobileComponent,
+      import('./features/auth/verify-email/verify-email.component').then(
+        (component) => component.VerifyEmailComponent,
+      ),
+  },
+  {
+    path: 'forgot-password',
+    loadComponent: () =>
+      import('./features/auth/password-recovery/password-recovery.component').then(
+        (component) => component.PasswordRecoveryComponent,
+      ),
+  },
+  {
+    path: 'reset-password',
+    loadComponent: () =>
+      import('./features/auth/password-recovery/password-recovery.component').then(
+        (component) => component.PasswordRecoveryComponent,
       ),
   },
   {

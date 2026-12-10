@@ -2,42 +2,93 @@
   <div class="auth-layout">
     <div class="auth-heading">
       <p class="screen-kicker">YOUR SAVINGS, ONE STEP AWAY</p>
-      <h1>Welcome back.</h1>
-      <p>A clearer picture of your savings awaits.</p>
+      <h1>{{ registering() ? 'Create your account.' : 'Welcome back.' }}</h1>
+      <p>{{ registering() ? 'Set up your FD Manager account.' : 'Sign in to see your fixed deposit portfolio.' }}</p>
     </div>
 
-    <form id="phone-signin" class="card auth-card" [formGroup]="form" (ngSubmit)="sendVerification()" novalidate>
-      <label class="phone-field">Mobile number
-        <span class="phone-input-wrap"><span>+91</span><input type="tel" formControlName="phone" inputmode="numeric" autocomplete="tel-national" maxlength="10" placeholder="98765 43210" aria-label="Mobile number"></span>
-      </label>
-      @if (form.controls.phone.touched && form.controls.phone.invalid) {
-        <small class="form-error">Enter a valid 10-digit mobile number.</small>
-      }
+    @if (message()) {
+      <p class="auth-message" role="status">{{ message() }}</p>
+    }
 
-      <label class="terms-row">
-        <input type="checkbox" formControlName="agreed">
-        <span>I agree to the <a href="#" (click)="$event.preventDefault()">Terms of Service</a> and <a href="#" (click)="$event.preventDefault()">Privacy Policy</a>.</span>
-      </label>
-      @if (form.controls.agreed.touched && form.controls.agreed.invalid) {
-        <small class="form-error">Please accept the terms to continue.</small>
-      }
+    @if (registering()) {
+      <form id="account-register" class="card auth-card" [formGroup]="registrationForm" (ngSubmit)="submitRegistration()" novalidate>
+        <label class="phone-field">Full name
+          <input type="text" formControlName="fullName" autocomplete="name" maxlength="120" placeholder="Your name">
+        </label>
+        @if (registrationForm.controls.fullName.touched && registrationForm.controls.fullName.invalid) {
+          <small class="form-error">Enter your name.</small>
+        }
 
-      <div id="recaptcha-container"></div>
-      @if (errorMessage()) {
-        <small class="form-error" role="alert">{{ errorMessage() }}</small>
-      }
+        <label class="phone-field">Username
+          <input type="text" formControlName="username" autocomplete="username" minlength="3" maxlength="32" placeholder="Choose a username">
+        </label>
+        @if (registrationForm.controls.username.touched && registrationForm.controls.username.invalid) {
+          <small class="form-error">Use 3–32 letters, numbers, dots, underscores or hyphens.</small>
+        }
 
-      <article class="security-note">
-        <svg><use href="#icon-shield"/></svg>
-        <div><strong>Tracking, not transactions</strong><small>FD Manager never accesses your bank account or moves your money.</small></div>
-      </article>
-    </form>
+        <label class="phone-field">Recovery email
+          <input type="email" formControlName="email" autocomplete="email" maxlength="254" placeholder="you@example.com">
+        </label>
+        @if (registrationForm.controls.email.touched && registrationForm.controls.email.invalid) {
+          <small class="form-error">Enter a valid email address.</small>
+        }
 
-    <footer class="auth-footer">
-      <button class="primary-button button-wide" type="submit" form="phone-signin" [disabled]="sending()">
-        {{ sending() ? 'Sending code…' : 'Send verification code' }}
-      </button>
-      <p class="auth-legal">You’ll receive a text message. Standard carrier rates may apply.</p>
-    </footer>
+        <label class="phone-field">Password
+          <input type="password" formControlName="password" autocomplete="new-password" minlength="8" maxlength="128" placeholder="At least 8 characters">
+        </label>
+        @if (registrationForm.controls.password.touched && registrationForm.controls.password.invalid) {
+          <small class="form-error">Use a password with at least 8 characters.</small>
+        }
+
+        <label class="terms-row">
+          <input type="checkbox" formControlName="agreed">
+          <span>I agree to the <a href="#" (click)="$event.preventDefault()">Terms of Service</a> and <a href="#" (click)="$event.preventDefault()">Privacy Policy</a>.</span>
+        </label>
+        @if (registrationForm.controls.agreed.touched && registrationForm.controls.agreed.invalid) {
+          <small class="form-error">Please accept the terms to continue.</small>
+        }
+
+        @if (errorMessage()) {
+          <small class="form-error" role="alert">{{ errorMessage() }}</small>
+        }
+        <article class="security-note">
+          <svg><use href="#icon-shield"/></svg>
+          <div><strong>Tracking, not transactions</strong><small>FD Manager never accesses your bank account or moves your money.</small></div>
+        </article>
+        <button class="primary-button button-wide" type="submit" [disabled]="sending()">
+          {{ sending() ? 'Creating account…' : 'Create account' }}
+        </button>
+      </form>
+      <p class="auth-switch">Already registered? <button type="button" (click)="toggleMode()">Sign in</button></p>
+    } @else {
+      <form id="account-login" class="card auth-card" [formGroup]="loginForm" (ngSubmit)="submitLogin()" novalidate>
+        <label class="phone-field">Username
+          <input type="text" formControlName="username" autocomplete="username" maxlength="32" placeholder="Your username">
+        </label>
+        @if (loginForm.controls.username.touched && loginForm.controls.username.invalid) {
+          <small class="form-error">Enter your username.</small>
+        }
+
+        <label class="phone-field">Password
+          <input type="password" formControlName="password" autocomplete="current-password" maxlength="128" placeholder="Your password">
+        </label>
+        @if (loginForm.controls.password.touched && loginForm.controls.password.invalid) {
+          <small class="form-error">Enter your password.</small>
+        }
+
+        <div class="auth-links"><a routerLink="/forgot-password">Forgot password?</a></div>
+        @if (errorMessage()) {
+          <small class="form-error" role="alert">{{ errorMessage() }}</small>
+        }
+        <article class="security-note">
+          <svg><use href="#icon-shield"/></svg>
+          <div><strong>Tracking, not transactions</strong><small>FD Manager never accesses your bank account or moves your money.</small></div>
+        </article>
+        <button class="primary-button button-wide" type="submit" [disabled]="sending()">
+          {{ sending() ? 'Signing in…' : 'Sign in' }}
+        </button>
+      </form>
+      <p class="auth-switch">New to FD Manager? <button type="button" (click)="toggleMode()">Create an account</button></p>
+    }
   </div>
 </section>

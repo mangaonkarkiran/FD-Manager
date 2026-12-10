@@ -1,162 +1,169 @@
-import { Injectable } from '@angular/core';
-import { FirebaseError, FirebaseOptions, getApp, getApps, initializeApp } from 'firebase/app';
-import {
-  Auth,
-  ConfirmationResult,
-  RecaptchaVerifier,
-  getAuth,
-  signInWithPhoneNumber,
-  signOut as firebaseSignOut,
-} from 'firebase/auth';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
+import { inject, Injectable } from '@angular/core';
+import { firstValueFrom } from 'rxjs';
 import { environment } from '../../../environments/environment';
+
+const TOKEN_KEY = 'fd-manager.access-token';
+
+export interface RegisterDetails {
+  fullName: string;
+  username: string;
+  email: string;
+  password: string;
+}
+
+export interface AuthProfile {
+  fullName: string;
+  username: string;
+}
+
+interface LoginResponse {
+  accessToken: string;
+}
 
 @Injectable({ providedIn: 'root' })
 export class AuthSessionService {
-  private readonly firebaseConfig: FirebaseOptions = environment.firebase;
-  private authClient: Auth | null = null;
-  private confirmationResult: ConfirmationResult | null = null;
-  private recaptchaVerifier: RecaptchaVerifier | null = null;
+  private readonly http = inject(HttpClient);
+  private readonly endpoint = `${environment.apiBaseUrl}/api/v1/auth`;
 
   async isAuthenticated(): Promise<boolean> {
-    const auth = this.getAuthClient();
-    if (!auth) {
-      return false;
-    }
-
-    await auth.authStateReady();
-    return auth.currentUser !== null;
+    return this.getValidToken() !== null;
   }
 
-  hasPendingVerification(): boolean {
-    return this.confirmationResult !== null;
+  async register(details: RegisterDetails): Promise<string> {
+    const response = await firstValueFrom(
+      this.http.post<{ message: string }>(`${this.endpoint}/register`, details),
+    );
+    return response.message;
   }
 
-  cancelVerification(): void {
-    this.confirmationResult = null;
-    this.recaptchaVerifier?.clear();
-    this.recaptchaVerifier = null;
+  async login(username: string, password: string): Promise<void> {
+    const response = await firstValueFrom(
+      this.http.post<LoginResponse>(`${this.endpoint}/login`, {
+        username,
+        password,
+      }),
+    );
+    sessionStorage.setItem(TOKEN_KEY, response.accessToken);
   }
 
-  async sendVerificationCode(phoneNumber: string, recaptchaContainerId: string): Promise<void> {
-    const auth = this.requireAuthClient();
-    this.recaptchaVerifier?.clear();
-    this.confirmationResult = null;
-
-    const verifier = new RecaptchaVerifier(auth, recaptchaContainerId, {
-      size: 'invisible',
-    });
-    this.recaptchaVerifier = verifier;
-
-    try {
-      this.confirmationResult = await signInWithPhoneNumber(
-        auth,
-        phoneNumber,
-        verifier,
-      );
-    } catch (error) {
-      verifier.clear();
-      this.recaptchaVerifier = null;
-      throw error;
-    }
+  async verifyEmail(token: string): Promise<string> {
+    const response = await firstValueFrom(
+      this.http.get<{ message: string }>(`${this.endpoint}/verify-email`, {
+        params: { token },
+      }),
+    );
+    return response.message;
   }
 
-  async verifyCode(code: string): Promise<void> {
-    if (!this.confirmationResult) {
-      throw new Error('Request a verification code before entering it.');
-    }
+  async requestPasswordReset(email: string): Promise<string> {
+    const response = await firstValueFrom(
+      this.http.post<{ message: string }>(
+        `${this.endpoint}/password-reset/request`,
+        { email },
+      ),
+    );
+    return response.message;
+  }
 
-    await this.confirmationResult.confirm(code);
-    this.confirmationResult = null;
-    this.recaptchaVerifier?.clear();
-    this.recaptchaVerifier = null;
+  async resetPassword(token: string, password: string): Promise<string> {
+    const response = await firstValueFrom(
+      this.http.post<{ message: string }>(
+        `${this.endpoint}/password-reset/confirm`,
+        { token, password },
+      ),
+    );
+    return response.message;
   }
 
   async getIdToken(): Promise<string | null> {
-    const auth = this.getAuthClient();
-    if (!auth) {
-      return null;
-    }
-
-    await auth.authStateReady();
-    return auth.currentUser?.getIdToken() ?? null;
+    return this.getValidToken();
   }
 
   async getUserId(): Promise<string | null> {
-    const auth = this.getAuthClient();
-    if (!auth) {
+    const token = this.getValidToken();
+    if (!token) {
       return null;
     }
 
-    await auth.authStateReady();
-    return auth.currentUser?.uid ?? null;
+    try {
+      const payload = JSON.parse(this.decodePayload(token)) as {
+        sub?: unknown;
+      };
+      return typeof payload.sub === 'string' ? payload.sub : null;
+    } catch {
+      return null;
+    }
+  }
+
+  getUserProfile(): AuthProfile | null {
+    const token = this.getValidToken();
+    if (!token) {
+      return null;
+    }
+
+    try {
+      const payload = JSON.parse(this.decodePayload(token)) as {
+        name?: unknown;
+        username?: unknown;
+      };
+      if (
+        typeof payload.name === 'string' &&
+        typeof payload.username === 'string'
+      ) {
+        return { fullName: payload.name, username: payload.username };
+      }
+    } catch {
+      return null;
+    }
+    return null;
   }
 
   async signOut(): Promise<void> {
-    const auth = this.requireAuthClient();
-    await firebaseSignOut(auth);
-    this.cancelVerification();
+    sessionStorage.removeItem(TOKEN_KEY);
   }
 
   errorMessage(error: unknown): string {
-    if (!(error instanceof FirebaseError)) {
-      return error instanceof Error
-        ? error.message
-        : 'Authentication could not be completed. Try again.';
+    if (error instanceof HttpErrorResponse) {
+      const response = error.error as { detail?: unknown } | null;
+      if (typeof response?.detail === 'string') {
+        return response.detail;
+      }
+      if (error.status === 0) {
+        return 'Could not reach the FD Manager API. Check that the backend is running.';
+      }
     }
-
-    switch (error.code) {
-      case 'auth/invalid-phone-number':
-        return 'Enter a valid mobile number.';
-      case 'auth/too-many-requests':
-        return 'Too many attempts. Wait a little before trying again.';
-      case 'auth/quota-exceeded':
-        return 'SMS verification is temporarily unavailable. Try again later.';
-      case 'auth/operation-not-allowed':
-        return 'Phone sign-in is not enabled for this Firebase project.';
-      case 'auth/configuration-not-found':
-        return 'Firebase Authentication is not initialized for this project. In Firebase Console, open Authentication and complete setup, then enable Phone sign-in.';
-      case 'auth/unauthorized-domain':
-        return 'This website is not authorized in Firebase. Add its hostname under Authentication settings > Authorized domains.';
-      case 'auth/app-not-authorized':
-      case 'auth/invalid-api-key':
-        return 'Firebase rejected this web app configuration. Check the Firebase web app settings and API key.';
-      case 'auth/captcha-check-failed':
-      case 'auth/invalid-app-credential':
-      case 'auth/missing-app-credential':
-        return 'Firebase reCAPTCHA verification failed. Check the authorized domain and try again.';
-      case 'auth/network-request-failed':
-        return 'Could not reach Firebase Authentication. Check your connection, browser extensions, and firewall.';
-      case 'auth/invalid-verification-code':
-        return 'That verification code is incorrect.';
-      case 'auth/code-expired':
-        return 'That verification code has expired. Request a new one.';
-      default:
-        return `Firebase authentication failed (${error.code}). Check the Firebase Authentication settings and try again.`;
-    }
+    return error instanceof Error
+      ? error.message
+      : 'Authentication could not be completed. Try again.';
   }
 
-  private getAuthClient(): Auth | null {
-    const { apiKey, authDomain, projectId, appId } = this.firebaseConfig;
-    if (!apiKey || !authDomain || !projectId || !appId) {
+  private getValidToken(): string | null {
+    const token = sessionStorage.getItem(TOKEN_KEY);
+    if (!token) {
       return null;
     }
 
-    if (!this.authClient) {
-      const app = getApps().some((candidate) => candidate.name === 'fd-manager')
-        ? getApp('fd-manager')
-        : initializeApp(this.firebaseConfig, 'fd-manager');
-      this.authClient = getAuth(app);
+    try {
+      const payload = JSON.parse(this.decodePayload(token)) as {
+        exp?: unknown;
+      };
+      if (typeof payload.exp === 'number' && payload.exp * 1000 > Date.now()) {
+        return token;
+      }
+    } catch {
+      // Discard malformed tokens from the browser session.
     }
-    return this.authClient;
+    sessionStorage.removeItem(TOKEN_KEY);
+    return null;
   }
 
-  private requireAuthClient(): Auth {
-    const auth = this.getAuthClient();
-    if (!auth) {
-      throw new Error(
-        'Firebase is not configured. Add the Firebase web app settings to the Frontend environment files.',
-      );
+  private decodePayload(token: string): string {
+    const payload = token.split('.')[1];
+    if (!payload) {
+      throw new Error('Invalid token.');
     }
-    return auth;
+    const base64 = payload.replace(/-/g, '+').replace(/_/g, '/');
+    return atob(base64.padEnd(Math.ceil(base64.length / 4) * 4, '='));
   }
 }

@@ -4,7 +4,7 @@ import { from, switchMap } from 'rxjs';
 import { AuthSessionService } from './auth-session.service';
 import { environment } from '../../../environments/environment';
 
-export const firebaseTokenInterceptor: HttpInterceptorFn = (request, next) => {
+export const authTokenInterceptor: HttpInterceptorFn = (request, next) => {
   const apiPrefix = environment.apiBaseUrl
     ? `${environment.apiBaseUrl}/api/v1/`
     : '/api/v1/';

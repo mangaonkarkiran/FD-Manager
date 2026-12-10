@@ -24,7 +24,7 @@ def client():
             yield session
 
     app.dependency_overrides[get_db] = override_get_db
-    app.dependency_overrides[get_current_uid] = lambda: "firebase-user-a"
+    app.dependency_overrides[get_current_uid] = lambda: "account-a"
     with TestClient(app) as test_client:
         yield test_client
     app.dependency_overrides.clear()
@@ -45,5 +45,6 @@ def deposit_payload():
         "accountNumber": "•••• 4821",
         "hasNominee": False,
         "nomineeName": None,
+        "autoRenew": False,
         "status": "Active",
     }

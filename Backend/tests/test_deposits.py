@@ -1,7 +1,7 @@
 from app.auth import get_current_uid
 
 
-def test_private_endpoint_requires_firebase_bearer_token(client):
+def test_private_endpoint_requires_a_bearer_token(client):
     client.app.dependency_overrides.pop(get_current_uid)
 
     response = client.get("/api/v1/deposits")
@@ -53,9 +53,9 @@ def test_get_update_and_delete_deposit(client, deposit_payload):
     assert client.get(f"/api/v1/deposits/{deposit_id}").status_code == 404
 
 
-def test_deposit_records_are_isolated_by_firebase_uid(client, deposit_payload):
+def test_deposit_records_are_isolated_by_account_id(client, deposit_payload):
     created = client.post("/api/v1/deposits", json=deposit_payload).json()
-    client.app.dependency_overrides[get_current_uid] = lambda: "firebase-user-b"
+    client.app.dependency_overrides[get_current_uid] = lambda: "account-b"
 
     assert client.get("/api/v1/deposits").json() == []
     assert client.get(f"/api/v1/deposits/{created['id']}").status_code == 404

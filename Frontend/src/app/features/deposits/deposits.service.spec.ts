@@ -21,7 +21,7 @@ describe('DepositsService', () => {
         DepositsService,
         {
           provide: AuthSessionService,
-          useValue: { getUserId: () => Promise.resolve('firebase-user-test') },
+          useValue: { getUserId: () => Promise.resolve('account-user-test') },
         },
         provideHttpClient(),
         provideHttpClientTesting(),
@@ -118,7 +118,7 @@ describe('DepositsService', () => {
     expect(service.pendingLegacyImport()).toBeNull();
     expect(localStorage.getItem('nestegg.deposits.v1')).toBe(originalLocalData);
     expect(
-      localStorage.getItem('nestegg.deposits.imported.firebase-user-test'),
+      localStorage.getItem('nestegg.deposits.imported.account-user-test'),
     ).toBe('true');
   });
 
