@@ -140,7 +140,7 @@ Copy Website URL
 
 Example:
 
-https://your-app.azurestaticapps.net
+https://blue-ocean-0caf23810.5.azurestaticapps.net/auth
 
 ====================================================
 FUTURE DEPLOYMENTS
