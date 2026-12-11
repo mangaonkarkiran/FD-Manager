@@ -73,4 +73,5 @@ jobs:
         with:
           app-name: 'fd-manager-api'
           slot-name: 'Production'
+          package: 'Backend'
           
