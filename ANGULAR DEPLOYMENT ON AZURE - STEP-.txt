@@ -153,3 +153,118 @@ git commit -m "Updated application"
 git push origin main
 
 Azure automatically redeploys.
+
+====================================================
+NEXT PHASES
+====================================================
+
+Phase 1
+✓ Angular Deployment
+
+Phase 2
+□ Python Backend Deployment
+   Azure App Service
+
+Phase 3
+□ PostgreSQL Database Setup
+   Azure Database for PostgreSQL
+
+Phase 4
+□ Connect Angular → Python → PostgreSQL
+
+
+
+=====================================================
+
+
+
+Free FastAPI Backend + PostgreSQL — Copy/Paste Checklist
+This keeps your Angular site on Azure Static Web Apps, hosts the FastAPI backend on Render Free, and stores data in Neon Free. It uses two providers for the backend and database; neither is an Azure database.
+
+Free-tier behavior: Render Free sleeps after 15 minutes without traffic, and waking it can take about a minute. Neon Free also sleeps when idle. This is suitable for a demo, not production. Avoid Render’s free PostgreSQL: it expires after 30 days.
+
+PHASE 1 — Back up your local database
+In pgAdmin:
+
+Right-click your local fd_manager database → Backup…
+Set Format to Custom.
+Save it as fd_manager.backup somewhere private. Don’t upload it to GitHub.
+Keep this backup and your local database until the live app works.
+
+PHASE 2 — Create the free Neon database
+Sign up at neon.com and create a project on the Free plan.
+Choose a region near where you’ll deploy the Render service.
+Choose the same PostgreSQL major version as your local database if Neon offers it.
+Keep the database Neon creates, or name it fd_manager if the setup screen allows.
+In Neon, open Connect and copy the direct connection string. Keep it private.
+In pgAdmin, register that Neon server:
+Servers → Register → Server…
+Under Connection, use the hostname, port, database, username, and password from Neon.
+Set SSL mode to Require.
+Right-click the empty Neon database → Restore…:
+Select fd_manager.backup.
+Choose Custom format.
+Select No owner if that option appears.
+Start the restore and wait for it to finish.
+Verify the restored rows in Neon’s Query Tool:
+
+Keep the backup private; it contains your account and deposit data.
+
+PHASE 3 — Create the Render backend
+Sign up at render.com.
+In the Render Dashboard, choose New → Web Service.
+Connect GitHub, then select your FD Manager repository and the main branch.
+Enter these settings:
+Render setting	Value
+Name	fd-manager-api (or another available name)
+Language	Python 3
+Region	Same or nearest to your Neon region
+Root Directory	Backend
+Build Command	pip install -r requirements.txt
+Start Command	python -m alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port $PORT
+Instance Type	Free
+Auto-Deploy	On Commit
+The Backend root directory is important: that folder contains requirements.txt and alembic.ini. The start command applies pending migrations before launching FastAPI; applied migrations won’t be repeated.
+
+Select Create Web Service.
+
+PHASE 4 — Add the service environment variables
+In Render, open your service → Environment → Add Environment Variable. Add:
+
+Key	Value
+DATABASE_URL	Neon’s direct connection URL, updated as shown below
+AUTH_TOKEN_SECRET	A randomly generated secret
+CORS_ORIGINS	Your exact Azure Static Web App URL
+AUTH_TOKEN_MINUTES	60
+Neon’s URL will look similar to this:
+
+
+For DATABASE_URL, replace the beginning postgresql:// with postgresql+psycopg://. Keep the hostname, database name, and query parameters from Neon. URL-encode special characters in the password.
+
+Generate a signing secret in PowerShell:
+
+
+Paste the generated value directly into Render’s AUTH_TOKEN_SECRET value field. Do not commit it, put it in a workflow, or send it here.
+
+For CORS_ORIGINS, copy your site URL from Azure Static Web Apps → your app → Overview. Use only the origin, for example:
+
+
+Save the variables and let Render redeploy. You don’t need SCM_DO_BUILD_DURING_DEPLOYMENT on Render; that setting was for Azure App Service.
+
+PHASE 5 — Connect Angular to Render
+In environment.ts, set apiBaseUrl to the Render URL shown on the service’s Overview page, with no trailing slash:
+
+Use the URL Render actually assigned to your service.
+In the Static Web Apps workflow, remove this line:
+
+Leave app_location and output_location unchanged; Azure Static Web Apps will deploy Angular only.
+Commit and push those changes to main. Render deploys the backend from GitHub; the existing GitHub Actions workflow redeploys Angular.
+From the repository root, stage only these files—don’t stage .env or database backups:
+
+
+PHASE 6 — Verify, then clean up Azure resources
+Open https://YOUR-RENDER-SERVICE.onrender.com/health; expect:
+
+Open /docs on that same URL and try signing in with a migrated account.
+Test sign-in and deposits from your Azure-hosted Angular site.
+Only after the live app and Neon data are verified, remove any unused Azure App Service or failed Azure PostgreSQL resources to avoid charges. Keep the Azure Static Web App, Neon database, local database, and backup.
