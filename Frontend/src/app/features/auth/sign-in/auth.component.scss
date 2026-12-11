@@ -31,8 +31,7 @@
 .auth-card .form-error { margin-top: -7px; }
 .auth-card .security-note { margin-top: 1px; }
 .auth-card .primary-button { min-height: 46px; }
-.auth-links { display: flex; justify-content: flex-end; margin-top: -4px; }
-.auth-links a, .auth-switch button { padding: 0; border: 0; background: transparent; color: var(--blue); font-size: 12px; font-weight: 700; cursor: pointer; }
+.auth-switch button { padding: 0; border: 0; background: transparent; color: var(--blue); font-size: 12px; font-weight: 700; cursor: pointer; }
 .auth-switch { margin: 14px 0 0; color: var(--ink-soft); font-size: 12px; text-align: center; }
 .auth-switch button { margin-left: 3px; }
 

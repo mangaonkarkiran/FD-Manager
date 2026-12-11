@@ -59,11 +59,7 @@ def get_current_uid(
         )
 
     user = session.scalar(select(UserAccount).where(UserAccount.id == user_id))
-    if (
-        user is None
-        or not user.email_verified
-        or user.token_version != token_version
-    ):
+    if user is None or user.token_version != token_version:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="The authentication token is no longer valid.",

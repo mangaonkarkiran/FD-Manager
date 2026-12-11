@@ -14,13 +14,6 @@ class Settings(BaseSettings):
     cors_origins: str = "http://localhost:4200"
     auth_token_secret: str = ""
     auth_token_minutes: int = 60
-    frontend_base_url: str = "http://localhost:4200"
-    smtp_host: str = ""
-    smtp_port: int = 587
-    smtp_username: str = ""
-    smtp_password: str = ""
-    smtp_from_email: str = ""
-    smtp_starttls: bool = True
 
     @property
     def allowed_origins(self) -> list[str]:

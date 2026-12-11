@@ -10,10 +10,8 @@ npm install
 npm start
 ```
 
-Open `http://localhost:4200/`. Register with a full name, username, recovery
-email, and password. Verify the email link before signing in. The backend must
-be running and configured with SMTP to send verification and password-reset
-messages.
+Open `http://localhost:4200/`. Register with a full name, username, email, and
+password, then sign in immediately. No email service is required.
 
 ## Source structure
 
@@ -25,8 +23,6 @@ src/app/
   features/
     auth/
       sign-in/             Registration and login
-      verify-email/        Email verification
-      password-recovery/   Password reset request and confirmation
     dashboard/
     deposits/
       add/        Add-deposit screen
@@ -56,9 +52,6 @@ reusable presentational UI in `shared`.
 - Maturity calendar: `/maturity`
 - Add deposit: `/deposits/new`
 - Sign in or register: `/auth`
-- Verify email: `/verify-email`
-- Request password reset: `/forgot-password`
-- Reset password: `/reset-password`
 - Profile & settings: `/settings`
 
 Deposit data is loaded from the backend API. Theme and reminder preferences
@@ -66,8 +59,8 @@ remain in browser storage. Existing locally saved deposits are not removed; if
 the signed-in account has no server deposits, the app offers an explicit import
 of saved non-demo deposits.
 
-Backend setup, SMTP configuration, PostgreSQL migrations, and API routes are
-documented in [../Backend/README.md](../Backend/README.md).
+Backend setup, PostgreSQL migrations, and API routes are documented in
+[../Backend/README.md](../Backend/README.md).
 
 ## Build and tests
 

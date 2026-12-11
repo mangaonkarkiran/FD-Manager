@@ -10,27 +10,6 @@ export const routes: Routes = [
       ),
   },
   {
-    path: 'verify-email',
-    loadComponent: () =>
-      import('./features/auth/verify-email/verify-email.component').then(
-        (component) => component.VerifyEmailComponent,
-      ),
-  },
-  {
-    path: 'forgot-password',
-    loadComponent: () =>
-      import('./features/auth/password-recovery/password-recovery.component').then(
-        (component) => component.PasswordRecoveryComponent,
-      ),
-  },
-  {
-    path: 'reset-password',
-    loadComponent: () =>
-      import('./features/auth/password-recovery/password-recovery.component').then(
-        (component) => component.PasswordRecoveryComponent,
-      ),
-  },
-  {
     path: '',
     canActivateChild: [authGuard],
     children: [

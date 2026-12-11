@@ -26,7 +26,7 @@
           <small class="form-error">Use 3–32 letters, numbers, dots, underscores or hyphens.</small>
         }
 
-        <label class="phone-field">Recovery email
+        <label class="phone-field">Email
           <input type="email" formControlName="email" autocomplete="email" maxlength="254" placeholder="you@example.com">
         </label>
         @if (registrationForm.controls.email.touched && registrationForm.controls.email.invalid) {
@@ -76,7 +76,6 @@
           <small class="form-error">Enter your password.</small>
         }
 
-        <div class="auth-links"><a routerLink="/forgot-password">Forgot password?</a></div>
         @if (errorMessage()) {
           <small class="form-error" role="alert">{{ errorMessage() }}</small>
         }

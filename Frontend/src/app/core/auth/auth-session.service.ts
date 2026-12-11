@@ -47,35 +47,6 @@ export class AuthSessionService {
     sessionStorage.setItem(TOKEN_KEY, response.accessToken);
   }
 
-  async verifyEmail(token: string): Promise<string> {
-    const response = await firstValueFrom(
-      this.http.get<{ message: string }>(`${this.endpoint}/verify-email`, {
-        params: { token },
-      }),
-    );
-    return response.message;
-  }
-
-  async requestPasswordReset(email: string): Promise<string> {
-    const response = await firstValueFrom(
-      this.http.post<{ message: string }>(
-        `${this.endpoint}/password-reset/request`,
-        { email },
-      ),
-    );
-    return response.message;
-  }
-
-  async resetPassword(token: string, password: string): Promise<string> {
-    const response = await firstValueFrom(
-      this.http.post<{ message: string }>(
-        `${this.endpoint}/password-reset/confirm`,
-        { token, password },
-      ),
-    );
-    return response.message;
-  }
-
   async getIdToken(): Promise<string | null> {
     return this.getValidToken();
   }

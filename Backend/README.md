@@ -1,14 +1,12 @@
 # FD Manager API
 
 FastAPI REST API for fixed deposits. PostgreSQL stores account and deposit
-records. Users sign in with a unique username and password; a verified email
-address is used for account verification and password recovery.
+records. Users sign in with a unique username and password.
 
 ## Prerequisites
 
 - Python 3.12 or newer
 - PostgreSQL 18 and pgAdmin 4
-- An SMTP account for verification and password-reset emails
 - Node.js and npm for the Angular frontend
 
 ## Create the database
@@ -35,11 +33,6 @@ Edit `Backend/.env`:
 - Generate a signing key using
   `py -c "import secrets; print(secrets.token_urlsafe(48))"` and set it as
   `AUTH_TOKEN_SECRET`. Do not use the example placeholder in production.
-- Configure `SMTP_HOST`, `SMTP_PORT`, `SMTP_USERNAME`, `SMTP_PASSWORD`, and
-  `SMTP_FROM_EMAIL` with your mail provider's SMTP settings. Keep credentials
-  in `.env`, never in source control.
-- Set `FRONTEND_BASE_URL` to the exact URL where the Angular app runs. Email
-  verification and reset links use this origin.
 - Set `CORS_ORIGINS` to the comma-separated frontend origins allowed to call
   the API.
 
@@ -64,17 +57,18 @@ npm install
 npm start
 ```
 
-Open `http://localhost:4200`, create an account with full name, username,
-recovery email, and password, then follow the verification link delivered by
-SMTP. Usernames are case-insensitive. Passwords must be 8–128 characters.
+Open `http://localhost:4200` and create an account with full name, username,
+email, and password. You can sign in immediately; no email service is required.
+Usernames are case-insensitive. Passwords must be 8–128 characters.
 
 ## Authentication and account data
 
 - Passwords are stored as Argon2 hashes and never returned by the API.
 - API sessions use signed bearer tokens. Tokens expire after
-  `AUTH_TOKEN_MINUTES`; password reset revokes existing tokens.
-- Email verification and password-reset links are single-use and expire after
-  24 hours and 1 hour, respectively.
+  `AUTH_TOKEN_MINUTES`.
+- Email verification and self-service password recovery are not available.
+  Users must remember their password; contact the database administrator if it
+  needs to be changed.
 - Existing records owned by Firebase UIDs are not automatically attached to
   newly registered username accounts. They remain in the database under their
   existing owner IDs; handle any required transfer separately before removing
@@ -91,9 +85,7 @@ All deposit routes require a valid account bearer token:
 - `PUT /api/v1/deposits/{id}`
 - `DELETE /api/v1/deposits/{id}`
 
-Account routes are under `/api/v1/auth`: register, login, email verification,
-password-reset request, and password-reset confirmation. The reset-request
-response does not disclose whether an email is registered.
+Account routes are under `/api/v1/auth`: register and login.
 
 Deposits saved by earlier versions remain in browser storage. When the API
 account is empty, the app offers an explicit import for locally saved
@@ -112,5 +104,5 @@ From `Backend/`:
 .\.venv\Scripts\python.exe -m pytest
 ```
 
-The backend tests use an isolated in-memory SQLite database and stub email
-delivery; they do not require live PostgreSQL or SMTP services.
+The backend tests use an isolated in-memory SQLite database and do not require
+live PostgreSQL.

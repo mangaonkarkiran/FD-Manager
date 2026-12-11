@@ -64,24 +64,6 @@ class LoginRequest(BaseModel):
         return value.strip().lower()
 
 
-class PasswordResetRequest(BaseModel):
-    model_config = ConfigDict(alias_generator=to_camel, populate_by_name=True)
-
-    email: str = Field(min_length=6, max_length=254)
-
-    @field_validator("email")
-    @classmethod
-    def normalize_email(cls, value: str) -> str:
-        return normalize_email(value)
-
-
-class PasswordResetConfirm(BaseModel):
-    model_config = ConfigDict(alias_generator=to_camel, populate_by_name=True)
-
-    token: str = Field(min_length=20, max_length=200)
-    password: str = Field(min_length=8, max_length=128)
-
-
 class DepositFields(BaseModel):
     model_config = ConfigDict(
         alias_generator=to_camel,
