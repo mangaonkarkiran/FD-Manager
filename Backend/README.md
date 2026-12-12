@@ -19,14 +19,18 @@ superuser for the application.
 
 ## Configure and run the backend (PowerShell)
 
-From the repository root:
+Local development uses `Backend/.env.development`. It is ignored by Git and
+stays on your machine. Create it if needed, then add the settings below:
 
 ```powershell
-Set-Location Backend
-Copy-Item .env.example .env
+Set-Location 'C:\Users\0YIN\Kiran\Project\FD Manager\Backend'
+if (-not (Test-Path .env.development)) {
+  New-Item -ItemType File .env.development | Out-Null
+}
+notepad .env.development
 ```
 
-Edit `Backend/.env`:
+Edit `.env.development`:
 
 - Set `DATABASE_URL` to the application database URL. URL-encode special
   characters in its password.
@@ -42,6 +46,15 @@ py -m venv .venv
 .\.venv\Scripts\alembic.exe upgrade head
 .\.venv\Scripts\uvicorn.exe app.main:app --reload
 ```
+
+The backend defaults to `APP_ENV=development` and loads `.env.development`.
+For production, create or edit a separate `.env.production` directly with the
+production database URL, frontend origin, and a unique signing secret, then
+set `APP_ENV=production` in the hosting environment before running migrations
+or starting the API.
+`.env.development` and `.env.production` are ignored by Git. In hosted
+deployments, prefer the provider's secret/environment-variable manager instead
+of storing production secrets in a file.
 
 The API listens at `http://localhost:8000`. Interactive API documentation is
 available at `http://localhost:8000/docs`; liveness check:
