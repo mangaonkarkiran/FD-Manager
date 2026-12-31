@@ -1,10 +1,19 @@
+# Local and production environment configuration
 .env
-.env.development
-.env.production
+.env.*
+!.env.example
+
+# Virtual environments and Python caches
 .venv/
 __pycache__/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
 *.py[cod]
+
+# Credentials and private keys
 secrets/
+*.pem
+*.key
+*.p12
+*.pfx

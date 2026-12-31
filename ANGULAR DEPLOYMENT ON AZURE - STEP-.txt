@@ -63,17 +63,13 @@ Azure Portal
 → Create Resource
 → Static Web App
 
-Resource Group:
-fdmanager_group
+Resource Group: fdmanager_group
 
-Application Name:
-fdmanager
+Application Name: fdmanager
 
-Plan:
-Free
+Plan: Free
 
-Source:
-GitHub
+Source: GitHub
 
 ====================================================
 PHASE 6: CONNECT GITHUB
