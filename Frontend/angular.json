@@ -64,6 +64,17 @@
                   "with": "src/environments/environment.development.ts"
                 }
               ]
+            },
+            "localProductionApi": {
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true,
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.production.ts"
+                }
+              ]
             }
           },
           "defaultConfiguration": "production"
@@ -76,6 +87,9 @@
             },
             "development": {
               "buildTarget": "fd-manager:build:development"
+            },
+            "localProductionApi": {
+              "buildTarget": "fd-manager:build:localProductionApi"
             }
           },
           "defaultConfiguration": "development"

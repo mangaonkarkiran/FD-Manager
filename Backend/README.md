@@ -56,6 +56,11 @@ or starting the API.
 deployments, prefer the provider's secret/environment-variable manager instead
 of storing production secrets in a file.
 
+To run locally with `.env.production` from VS Code, select **FastAPI (local
+production settings)** in Run and Debug and start it. It listens only on
+`127.0.0.1:8002`; requests that write data will affect the production database.
+Keep `.env.production` local and never commit its secrets.
+
 The API listens at `http://localhost:8000`. Interactive API documentation is
 available at `http://localhost:8000/docs`; liveness check:
 `http://localhost:8000/health`.

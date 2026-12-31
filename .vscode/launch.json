@@ -1,0 +1,25 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "FastAPI (local production settings)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "uvicorn",
+      "args": [
+        "app.main:app",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "8002"
+      ],
+      "cwd": "${workspaceFolder}/Backend",
+      "python": "${workspaceFolder}/Backend/.venv/Scripts/python.exe",
+      "env": {
+        "APP_ENV": "production",
+        "CORS_ORIGINS": "http://localhost:4200,http://127.0.0.1:4200"
+      },
+      "envFile": "${workspaceFolder}/Backend/.env.production"
+    }
+  ]
+}

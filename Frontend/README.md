@@ -13,6 +13,18 @@ npm start
 Open `http://localhost:4200/`. Register with a full name, username, email, and
 password, then sign in immediately. No email service is required.
 
+To test the frontend against the locally running API configured with
+`.env.production`, first start **FastAPI (local production settings)** from
+VS Code Run and Debug, then run:
+
+```powershell
+npm run start:production-api
+```
+
+This frontend mode calls `http://127.0.0.1:8002`; backend writes will affect the
+production database. The regular `npm start` command continues to use the
+development API on port 8000.
+
 ## Source structure
 
 ```text
