@@ -6,10 +6,6 @@
   margin-inline: auto;
 }
 
-.settings-screen .screen-header {
-  margin-bottom: 18px;
-}
-
 .settings-screen .settings-profile {
   gap: 14px;
   min-height: 72px;
@@ -57,14 +53,6 @@
   color: var(--ink-soft);
   font-size: 12px;
   line-height: 1.35;
-}
-
-.settings-screen .settings-signout {
-  min-height: 48px;
-  margin-top: 22px;
-  border: 1px solid color-mix(in srgb, #b33a54 14%, var(--line));
-  background: color-mix(in srgb, #fff1f2 70%, var(--surface));
-  font-size: 14px;
 }
 
 @media (max-width: 480px) {

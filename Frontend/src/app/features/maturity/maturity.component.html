@@ -1,13 +1,5 @@
 <section class="screen maturity-screen">
-  <header class="screen-header">
-    <div class="screen-heading">
-      <p class="screen-kicker">PLAN A LITTLE AHEAD</p>
-      <h1>Maturity calendar</h1>
-    </div>
-    <a class="icon-action icon-action--filled" routerLink="/deposits/new" aria-label="Add fixed deposit">
-      <svg><use href="#icon-plus"/></svg>
-    </a>
-  </header>
+  <app-page-header context="maturity" kicker="PLAN A LITTLE AHEAD" title="Maturity calendar"/>
 
   <app-deposit-data-status [showLoading]="false" />
 

@@ -5,6 +5,7 @@ import { calculateMaturityValue, Deposit, daysUntilMaturity } from '../deposits/
 import { DepositsService } from '../deposits/deposits.service';
 import { DepositDataStatusComponent } from '../deposits/deposit-data-status.component';
 import { DepositLoadingSkeletonComponent } from '../deposits/deposit-loading-skeleton.component';
+import { PageHeaderComponent } from '../../shared/page-header/page-header.component';
 
 interface MonthlyMaturity {
   key: string;
@@ -24,6 +25,7 @@ interface MonthlyMaturity {
     RouterLink,
     DepositDataStatusComponent,
     DepositLoadingSkeletonComponent,
+    PageHeaderComponent,
   ],
   templateUrl: './maturity.component.html',
   styleUrl: './maturity.component.scss',

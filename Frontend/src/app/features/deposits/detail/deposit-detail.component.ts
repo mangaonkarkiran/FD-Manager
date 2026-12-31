@@ -10,6 +10,7 @@ import {
 import { DepositsService } from '../deposits.service';
 import { DepositDataStatusComponent } from '../deposit-data-status.component';
 import { DepositLoadingSkeletonComponent } from '../deposit-loading-skeleton.component';
+import { PageHeaderComponent } from '../../../shared/page-header/page-header.component';
 
 @Component({
   selector: 'app-deposit-detail',
@@ -22,6 +23,7 @@ import { DepositLoadingSkeletonComponent } from '../deposit-loading-skeleton.com
     MatSnackBarModule,
     DepositDataStatusComponent,
     DepositLoadingSkeletonComponent,
+    PageHeaderComponent,
   ],
   templateUrl: './deposit-detail.component.html',
   styleUrl: './deposit-detail.component.scss',

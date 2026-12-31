@@ -12,6 +12,7 @@ import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { calculateMaturityValue, Deposit, formatTenure } from '../deposit.model';
 import { DepositsService } from '../deposits.service';
 import { DepositDataStatusComponent } from '../deposit-data-status.component';
+import { PageHeaderComponent } from '../../../shared/page-header/page-header.component';
 
 function validateDepositDetails(control: AbstractControl): ValidationErrors | null {
   const startDate = control.get('startDate')?.value as string | undefined;
@@ -40,6 +41,7 @@ function validateDepositDetails(control: AbstractControl): ValidationErrors | nu
     RouterLink,
     MatSnackBarModule,
     DepositDataStatusComponent,
+    PageHeaderComponent,
   ],
   templateUrl: './add-deposit.component.html',
   styleUrl: './add-deposit.component.scss',

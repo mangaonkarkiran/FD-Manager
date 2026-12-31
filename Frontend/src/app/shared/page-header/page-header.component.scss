@@ -1,0 +1,104 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.page-header {
+  min-height: 88px;
+  gap: 12px;
+  margin-bottom: 18px;
+  padding: 8px 14px 14px;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.page-header-main {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 8px;
+}
+
+.page-header-main .screen-heading {
+  min-width: 0;
+}
+
+.page-header .screen-heading {
+  gap: 2px;
+}
+
+.page-header .screen-kicker {
+  color: var(--blue);
+  font-size: 12px;
+  letter-spacing: .55px;
+  line-height: 1.3;
+}
+
+.page-header .screen-heading h1 {
+  font-size: 31px;
+  letter-spacing: -.8px;
+  line-height: 1.15;
+}
+
+.page-header-subtitle {
+  margin: 5px 0 0;
+  color: var(--ink-soft);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.page-header-actions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 8px;
+}
+
+.page-menu-trigger,
+.page-menu-trigger:hover {
+  width: 35px;
+  height: 35px;
+  border-radius: 15px;
+  background: var(--blue-soft);
+  color: var(--blue);
+}
+
+.page-menu-trigger svg {
+  width: 22px;
+  height: 22px;
+  fill: currentColor;
+  stroke: none;
+}
+
+.page-menu-trigger:hover {
+  filter: brightness(.97);
+}
+
+@media (max-width: 479px) {
+  .page-header {
+    min-height: 58px;
+    margin-bottom: 15px;
+    padding-block: 5px 11px;
+  }
+
+  .page-header .screen-heading h1 {
+    font-size: 24px;
+    letter-spacing: -.6px;
+  }
+
+  .page-header .screen-kicker {
+    font-size: 10px;
+    letter-spacing: .45px;
+  }
+
+  .page-header-actions {
+    gap: 4px;
+  }
+
+  .page-menu-trigger,
+  .page-menu-trigger:hover {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+  }
+}

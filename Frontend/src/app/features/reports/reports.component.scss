@@ -1,1 +1,151 @@
 :host { display: block; }
+
+.report-hero {
+  display: flex;
+  min-height: 190px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 16px;
+  padding: 17px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.report-hero-copy {
+  min-width: 0;
+  flex: 1;
+}
+
+.report-icon {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--blue-soft);
+  color: var(--blue);
+}
+
+.report-hero .screen-kicker {
+  margin: 11px 0 4px;
+  color: var(--blue);
+}
+
+.report-hero h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -.25px;
+}
+
+.report-hero-copy > p:not(.screen-kicker) {
+  max-width: 410px;
+  margin: 5px 0 12px;
+  color: var(--ink-soft);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.report-table-panel {
+  min-width: 0;
+}
+
+.maturity-report-panel {
+  margin-top: 14px;
+}
+
+.maturity-report-month + .maturity-report-month {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.maturity-report-month-heading {
+  margin: 0 0 8px;
+}
+
+.maturity-report-month-heading > strong {
+  color: var(--ink);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.institution-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.institution-cell strong {
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.institution-mark {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  flex: 0 0 28px;
+  place-items: center;
+  border-radius: 8px;
+  background: var(--blue-soft);
+  color: var(--blue);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.table-amount {
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border-radius: 20px;
+  background: var(--green-soft);
+  color: var(--green);
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.status-pill > span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.report-disclaimer {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  margin: 11px 2px 0;
+  color: var(--ink-soft);
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.report-disclaimer svg {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 14px;
+  margin-top: 1px;
+  color: var(--blue);
+}
+
+@media (max-width: 479px) {
+  .report-hero {
+    min-height: 0;
+    padding: 14px;
+  }
+
+  .report-hero-copy > p:not(.screen-kicker) {
+    font-size: 12px;
+  }
+}

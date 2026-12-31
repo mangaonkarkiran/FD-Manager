@@ -1,16 +1,6 @@
 <section class="screen overview-screen">
-  <header class="screen-header">
-    <div class="screen-heading">
-      <p class="screen-kicker">YOUR FIXED DEPOSIT PORTFOLIO</p>
-      <h1>Overview</h1>
-    </div>
-    <span class="header-actions">
-      <a class="icon-action" routerLink="/settings" aria-label="Profile and settings"><svg><use href="#icon-user"/></svg></a>
-      <button class="icon-action" aria-label="Notifications" (click)="showNotifications()">
-        <svg><use href="#icon-bell"/></svg><span class="notification-dot"></span>
-      </button>
-    </span>
-  </header>
+  <app-page-header context="overview" kicker="YOUR FIXED DEPOSIT PORTFOLIO" title="Overview">
+  </app-page-header>
 
   <app-deposit-data-status [showLoading]="false" />
 

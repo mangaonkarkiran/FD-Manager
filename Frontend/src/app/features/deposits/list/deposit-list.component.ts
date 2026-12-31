@@ -12,6 +12,7 @@ import { DepositsService } from '../deposits.service';
 import { DepositDataStatusComponent } from '../deposit-data-status.component';
 import { DepositLoadingSkeletonComponent } from '../deposit-loading-skeleton.component';
 import { LegacyDepositImportComponent } from '../legacy-deposit-import.component';
+import { PageHeaderComponent } from '../../../shared/page-header/page-header.component';
 
 @Component({
   selector: 'app-deposit-list',
@@ -24,6 +25,7 @@ import { LegacyDepositImportComponent } from '../legacy-deposit-import.component
     DepositDataStatusComponent,
     DepositLoadingSkeletonComponent,
     LegacyDepositImportComponent,
+    PageHeaderComponent,
   ],
   templateUrl: './deposit-list.component.html',
   styleUrl: './deposit-list.component.scss',

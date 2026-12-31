@@ -1,12 +1,12 @@
 import { CurrencyPipe, DatePipe, DecimalPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { calculateMaturityValue, daysUntilMaturity } from '../deposits/deposit.model';
 import { DepositsService } from '../deposits/deposits.service';
 import { DepositDataStatusComponent } from '../deposits/deposit-data-status.component';
 import { DepositLoadingSkeletonComponent } from '../deposits/deposit-loading-skeleton.component';
 import { LegacyDepositImportComponent } from '../deposits/legacy-deposit-import.component';
+import { PageHeaderComponent } from '../../shared/page-header/page-header.component';
 
 @Component({
   selector: 'app-dashboard',
@@ -17,17 +17,16 @@ import { LegacyDepositImportComponent } from '../deposits/legacy-deposit-import.
     DatePipe,
     DecimalPipe,
     RouterLink,
-    MatSnackBarModule,
     DepositDataStatusComponent,
     DepositLoadingSkeletonComponent,
     LegacyDepositImportComponent,
+    PageHeaderComponent,
   ],
   templateUrl: './dashboard.component.html',
   styleUrl: './dashboard.component.scss',
 })
 export class DashboardComponent {
   private readonly bankColors = ['#2442b2', '#15966f', '#d58a45', '#8356ad', '#23849a', '#c65268'];
-  private readonly snackBar = inject(MatSnackBar);
   readonly depositsService = inject(DepositsService);
   readonly deposits = this.depositsService.deposits;
   readonly nextMaturity = computed(
@@ -66,7 +65,4 @@ export class DashboardComponent {
     return deposit ? calculateMaturityValue(deposit) : 0;
   }
 
-  showNotifications(): void {
-    this.snackBar.open('You’re all caught up.', 'Dismiss', { duration: 2500 });
-  }
 }

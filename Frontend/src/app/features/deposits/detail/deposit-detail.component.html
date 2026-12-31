@@ -4,12 +4,12 @@
     <app-deposit-loading-skeleton variant="detail" />
   } @else if (depositsService.loaded()) {
   @if (deposit(); as item) {
-    <header class="screen-header">
-      <div class="back-title">
-        <a class="back-action" routerLink="/deposits" aria-label="Back to deposits"><svg><use href="#icon-back"/></svg></a>
-        <div class="screen-heading"><p class="screen-kicker">YOUR FIXED DEPOSIT PORTFOLIO</p><h1>Deposit details</h1></div>
-      </div>
-    </header>
+    <app-page-header
+      context="deposit-detail"
+      kicker="YOUR FIXED DEPOSIT PORTFOLIO"
+      title="Deposit details"
+      backLink="/deposits"
+      backLabel="Back to deposits"/>
 
     <article class="card detail-balance">
       <div class="detail-balance-top">

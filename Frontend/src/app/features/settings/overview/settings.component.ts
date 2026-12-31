@@ -1,14 +1,12 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { Router, RouterLink } from '@angular/router';
 import { AuthSessionService } from '../../../core/auth/auth-session.service';
-import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
-import { DepositsService } from '../../deposits/deposits.service';
+import { PageHeaderComponent } from '../../../shared/page-header/page-header.component';
 
 @Component({
   selector: 'app-settings',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, MatSnackBarModule],
+  imports: [PageHeaderComponent],
   templateUrl: './settings.component.html',
   styleUrl: './settings.component.scss',
 })
@@ -17,12 +15,7 @@ export class SettingsComponent {
   readonly notificationsEnabled = signal(localStorage.getItem('nestegg.notifications') !== 'off');
   readonly profile: ReturnType<AuthSessionService['getUserProfile']>;
 
-  constructor(
-    private readonly router: Router,
-    private readonly session: AuthSessionService,
-    private readonly depositsService: DepositsService,
-    private readonly snackBar: MatSnackBar,
-  ) {
+  constructor(private readonly session: AuthSessionService) {
     this.profile = this.session.getUserProfile();
   }
 
@@ -36,17 +29,4 @@ export class SettingsComponent {
     localStorage.setItem('nestegg.notifications', this.notificationsEnabled() ? 'on' : 'off');
   }
 
-  async signOut(): Promise<void> {
-    try {
-      await this.session.signOut();
-      this.depositsService.reset();
-      await this.router.navigate(['/auth']);
-    } catch (error) {
-      this.snackBar.open(
-        error instanceof Error ? error.message : 'Could not sign out. Please try again.',
-        'Dismiss',
-        { duration: 4000 },
-      );
-    }
-  }
 }

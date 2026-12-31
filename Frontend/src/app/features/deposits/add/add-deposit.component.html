@@ -1,10 +1,10 @@
 <section class="screen screen--bare add-deposit-screen">
-  <header class="screen-header">
-    <div class="back-title">
-      <a class="back-action" routerLink="/deposits" aria-label="Back to deposits"><svg><use href="#icon-back"/></svg></a>
-      <div class="screen-heading"><p class="screen-kicker">YOUR FIXED DEPOSIT PORTFOLIO</p><h1>Add fixed deposit</h1></div>
-    </div>
-  </header>
+  <app-page-header
+    context="add-deposit"
+    kicker="YOUR FIXED DEPOSIT PORTFOLIO"
+    title="Add fixed deposit"
+    backLink="/deposits"
+    backLabel="Back to deposits"/>
 
   <app-deposit-data-status />
 

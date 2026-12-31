@@ -1,4 +1,10 @@
-import { ChangeDetectionStrategy, Component, Input, inject } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  Input,
+  OnInit,
+  inject,
+} from '@angular/core';
 import { DepositsService } from './deposits.service';
 
 @Component({
@@ -41,8 +47,18 @@ import { DepositsService } from './deposits.service';
   `,
   imports: [],
 })
-export class DepositDataStatusComponent {
+export class DepositDataStatusComponent implements OnInit {
   @Input() showLoading = true;
 
   readonly depositsService = inject(DepositsService);
+
+  ngOnInit(): void {
+    if (
+      !this.depositsService.loading() &&
+      !this.depositsService.loaded() &&
+      !this.depositsService.error()
+    ) {
+      void this.depositsService.load();
+    }
+  }
 }

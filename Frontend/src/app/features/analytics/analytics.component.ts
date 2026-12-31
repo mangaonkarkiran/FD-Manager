@@ -7,6 +7,7 @@ import { calculateMaturityValue } from '../deposits/deposit.model';
 import { DepositsService } from '../deposits/deposits.service';
 import { DepositDataStatusComponent } from '../deposits/deposit-data-status.component';
 import { DepositLoadingSkeletonComponent } from '../deposits/deposit-loading-skeleton.component';
+import { PageHeaderComponent } from '../../shared/page-header/page-header.component';
 
 @Component({
   selector: 'app-analytics',
@@ -18,6 +19,7 @@ import { DepositLoadingSkeletonComponent } from '../deposits/deposit-loading-ske
     BaseChartDirective,
     DepositDataStatusComponent,
     DepositLoadingSkeletonComponent,
+    PageHeaderComponent,
   ],
   templateUrl: './analytics.component.html',
   styleUrl: './analytics.component.scss',

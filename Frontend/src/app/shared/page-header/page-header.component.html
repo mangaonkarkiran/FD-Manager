@@ -1,0 +1,45 @@
+<header class="screen-header page-header">
+  <div class="page-header-main">
+    @if (backLink) {
+      <a class="back-action" [routerLink]="backLink" [attr.aria-label]="backLabel">
+        <svg><use href="#icon-back"/></svg>
+      </a>
+    }
+    <div class="screen-heading">
+      @if (kicker) {
+        <p class="screen-kicker">{{ kicker }}</p>
+      }
+      <h1>{{ title }}</h1>
+      @if (subtitle) {
+        <p class="page-header-subtitle">{{ subtitle }}</p>
+      }
+    </div>
+  </div>
+
+  <div class="page-header-actions">
+    @if (context === 'deposits' || context === 'maturity') {
+      <a class="icon-action icon-action--filled" routerLink="/deposits/new" aria-label="Add fixed deposit">
+        <svg><use href="#icon-plus"/></svg>
+      </a>
+    }
+    <ng-content/>
+    <button
+      class="icon-action page-menu-trigger"
+      type="button"
+      [matMenuTriggerFor]="pageMenu"
+      [attr.aria-label]="'More actions for ' + title">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="5" r="1.5"/>
+        <circle cx="12" cy="12" r="1.5"/>
+        <circle cx="12" cy="19" r="1.5"/>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<mat-menu #pageMenu="matMenu" class="fd-page-menu">
+  @for (item of menuItems; track item.route) {
+    <a mat-menu-item [routerLink]="item.route">{{ item.label }}</a>
+  }
+  <button mat-menu-item class="page-menu-logout" type="button" (click)="logOut()">Log out</button>
+</mat-menu>

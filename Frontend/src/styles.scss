@@ -126,10 +126,41 @@ svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width:
 }
 .icon-action svg { width: 19px; height: 19px; }
 .icon-action--filled { background: var(--surface); box-shadow: var(--shadow); color: var(--blue); }
+.page-header-actions .icon-action--filled {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--blue-soft);
+  box-shadow: none;
+}
+.page-header-actions > .button { min-height: 48px; }
+.fd-page-menu.mat-mdc-menu-panel {
+  min-width: 220px;
+  max-width: calc(100vw - 24px);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+.fd-page-menu .mat-mdc-menu-content { padding: 6px; }
+.fd-page-menu .mat-mdc-menu-item {
+  min-height: 44px;
+  margin-block: 2px;
+  border-radius: 8px;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 13px;
+}
+.fd-page-menu .mat-mdc-menu-item:hover:not([disabled]) { background: var(--surface-soft); }
+.fd-page-menu .mat-mdc-menu-item.cdk-focused:not([disabled]) { background: var(--surface-soft); }
+.fd-page-menu .page-menu-logout {
+  margin-top: 6px;
+  border-top: 1px solid var(--line);
+  color: #b33a54;
+}
 .notification-dot { position: absolute; top: 7px; right: 7px; width: 6px; height: 6px; border: 1px solid var(--page); border-radius: 50%; background: #f08a91; }
 .back-action { display: grid; width: 32px; height: 32px; place-items: center; margin-left: -7px; border: 0; background: transparent; color: var(--ink); cursor: pointer; }
 .back-action svg { width: 20px; height: 20px; }
-.back-title { display: flex; align-items: center; gap: 8px; }
 
 .card { border: 1px solid rgba(232, 236, 245, .8); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); }
 .section-heading { display: flex; align-items: center; justify-content: space-between; margin: 21px 0 11px; }
@@ -387,7 +418,6 @@ svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width:
 .settings-value { display: flex; align-items: center; gap: 4px; color: var(--ink-soft); font-size: 11px; }
 .settings-value svg { width: 13px; height: 13px; color: var(--ink-faint); }
 .settings-action { display: flex; width: 100%; align-items: center; padding: 0; border: 0; background: transparent; text-align: left; cursor: pointer; }
-.settings-signout { display: block; width: 100%; min-height: 40px; margin-top: 14px; border: 0; border-radius: 10px; background: #fff1f2; color: #b33a54; font-size: 12px; font-weight: 700; cursor: pointer; }
 
 .security-banner { display: flex; align-items: center; gap: 10px; padding: 12px; background: var(--blue-soft); }
 .security-banner .bank-icon { background: var(--surface); }
@@ -410,10 +440,6 @@ svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width:
 .session-current { color: var(--green); font-size: 10px; font-weight: 700; }
 .security-footer { margin-top: 12px; }
 
-.page-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; margin-bottom: 17px; }
-.page-heading h1 { margin: 0; font-size: 24px; letter-spacing: -.6px; }
-.page-heading .eyebrow { margin-bottom: 5px; color: var(--ink-faint); font-size: 11px; font-weight: 700; }
-.page-subtitle { margin: 6px 0 0; color: var(--ink-soft); font-size: 13px; line-height: 1.5; }
 .panel { padding: 14px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); }
 .panel-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
 .panel-heading h2 { margin: 0; font-size: 15px; }
@@ -446,4 +472,14 @@ svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width:
 @media (max-width: 350px) {
   .screen { padding-right: 14px; padding-left: 14px; }
   .portfolio-value { font-size: 25px; }
+}
+
+@media (max-width: 479px) {
+  .page-header-actions .icon-action--filled {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+  }
+
+  .page-header-actions > .button { min-height: 40px; }
 }
